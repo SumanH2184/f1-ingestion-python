@@ -72,6 +72,7 @@ def points_per_team(results):
     return total_points
 
 
+print(points_per_team(results))
 print(points_per_team([]))
 bad_file_results, bad = load_results("results_bad.csv")
 print(len(bad_file_results), "results,", bad, "bad")
