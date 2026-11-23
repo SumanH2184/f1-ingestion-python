@@ -50,7 +50,7 @@ def load_results(path):
         for row in reader:
             try:
                 result = Result(row["driver"], row["team"], int(row["points"]))
-            except ValueError:
+            except (ValueError, TypeError):
                 print(f"Skipping invalid row: {row}")
                 bad_rows += 1
             else:
@@ -77,3 +77,7 @@ print(points_per_team([]))
 bad_file_results, bad = load_results("results_bad.csv")
 print(len(bad_file_results), "results,", bad, "bad")
 print(points_per_team(bad_file_results))
+
+short_results, bad = load_results("results_short.csv")
+print((len(short_results), "results,", bad, "bad"))
+print(points_per_team(short_results))
