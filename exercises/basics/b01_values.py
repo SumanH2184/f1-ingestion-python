@@ -23,7 +23,7 @@ for point in lap_points:
         largest = point
 print("largest:", largest)
 
-total = [0]
+total = 0
 for points in lap_points:
-    total[0] += points
-print("total:", total[0])
+    total += points
+print("total:", total)

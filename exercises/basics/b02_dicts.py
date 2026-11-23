@@ -31,4 +31,3 @@ print(winner_counts["VER"])
 
 for driver, count in winner_counts.items():
     print(f"{driver} has {count} wins")
-print(count)
