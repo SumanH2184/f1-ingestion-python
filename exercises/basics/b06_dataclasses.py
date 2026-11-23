@@ -58,8 +58,8 @@ def load_results(path):
     return results, bad_rows
 
 
-results = load_results("results.csv")
-print(len(results))
+results, bad = load_results("results.csv")
+print(len(results), "results,", bad, "bad")
 print(results[0])
 
 
