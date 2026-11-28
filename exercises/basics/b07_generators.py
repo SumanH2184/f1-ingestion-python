@@ -1,8 +1,10 @@
 import csv
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 
 
-def read_cities(path):
+# 1. reads csv rows and yeilds dictionaries
+def read_cities(path: str) -> Iterator[dict[str, str]]:
     with open(path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
@@ -31,13 +33,17 @@ for row in cities:
 print("second pass:", total)
 
 
-def big_cities(rows):
+# 2. Filters cities with population greater than 20
+
+
+def big_cities(rows: Iterable[dict[str, str]]) -> Iterator[dict[str, str]]:
     for row in rows:
         if int(row["population"]) > 20:
             yield row
 
 
-def population(rows):
+# 3. Extract population in integers
+def population(rows: Iterable[dict[str, str]]) -> Iterator[int]:
     for row in rows:
         yield int(row["population"])
 
@@ -52,7 +58,10 @@ class Result:
     points: int
 
 
-def read_results(path):
+# 4. Reads CSV and Yield Rsult objects
+
+
+def read_results(path: str) -> Iterator[Result]:
     with open(path, newline="", encoding="utf-8") as file:
         reader = csv.DictReader(file)
         for row in reader:
@@ -70,13 +79,17 @@ for result in results:
     print(result)
 
 
-def team_results(results, team):
+# 5. Filters results by Team
+
+
+def team_results(results: Iterable[Result], team: str) -> Iterator[Result]:
     for result in results:
         if result.team == team:
             yield result
 
 
-def points(results):
+# 6. Extracts points as integers
+def points(results: Iterable[Result]) -> Iterator[int]:
     for result in results:
         yield result.points
 
