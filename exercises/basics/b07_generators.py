@@ -106,3 +106,6 @@ print("second sum:", sum(mclaren_points))
 
 mclaren_points = points(team_results(read_results("results.csv"), "McLaren"))
 print("fresh sum:", sum(mclaren_points))
+
+# Python missed this line and printed [] and mypy caught it.
+# print(list(points(team_results(read_results("results.csv"),1))))
