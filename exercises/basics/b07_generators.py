@@ -84,3 +84,12 @@ def points(results):
 print(list(points(team_results(read_results("results.csv"), "McLaren"))))
 print(list(points(team_results(read_results("results.csv"), "Ferrari"))))
 print(list(points(team_results(read_results("results_bad.csv"), "McLaren"))))
+
+
+mclaren_points = points(team_results(read_results("results.csv"), "McLaren"))
+
+print("first sum:", sum(mclaren_points))
+print("second sum:", sum(mclaren_points))
+
+mclaren_points = points(team_results(read_results("results.csv"), "McLaren"))
+print("fresh sum:", sum(mclaren_points))
