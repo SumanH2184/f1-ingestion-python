@@ -42,6 +42,9 @@ def population(rows):
         yield int(row["population"])
 
 
+print(sum(population(big_cities(read_cities("cities.csv")))))
+
+
 @dataclass
 class Result:
     driver: str
@@ -65,3 +68,19 @@ results = read_results("results.csv")
 
 for result in results:
     print(result)
+
+
+def team_results(results, team):
+    for result in results:
+        if result.team == team:
+            yield result
+
+
+def points(results):
+    for result in results:
+        yield result.points
+
+
+print(list(points(team_results(read_results("results.csv"), "McLaren"))))
+print(list(points(team_results(read_results("results.csv"), "Ferrari"))))
+print(list(points(team_results(read_results("results_bad.csv"), "McLaren"))))
